@@ -1,8 +1,6 @@
 import type { Metadata } from 'next';
 import React from "react";
-/*export const metadata: Metadata = {
-    title: 'UserLayout metadata'
-}*/
+
 
 
 export const generateMetadata = async({params}:{params:{id:string}}):Promise<Metadata> =>{
