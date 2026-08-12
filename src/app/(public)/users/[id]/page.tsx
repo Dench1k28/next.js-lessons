@@ -1,7 +1,9 @@
 import {FC} from "react";
+import {Metadata} from "next";
 type Props = {
     params:{id:string}
 }
+
 
 const UserPage:FC<Props>  = async ({params}) => {
     console.log(params);
