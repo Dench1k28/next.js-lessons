@@ -1,20 +1,20 @@
 import { NextResponse } from "next/server";
-import { carSchema } from "../../../src/lib/schema";
+import { carValidator } from "../../../src/lib/carValidator";
 import { carService } from "../../../src/services/car.service";
 
 export async function POST(req: Request) {
 
     const body = await req.json();
 
-    const result = carSchema.safeParse(body);
+    const { error, value } = carValidator.validate(body);
 
-    if (!result.success) {
+    if (error) {
         return NextResponse.json({
-            errors: result.error.flatten()
+            error: error.message
         });
     }
 
-    const car = await carService.createCar(result.data);
+    const car = await carService.createCar(value);
 
     return NextResponse.json({
         message: "Car created",

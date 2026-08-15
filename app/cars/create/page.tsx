@@ -1,8 +1,9 @@
 "use client";
 
 import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { carSchema, type CarFormData } from "../../../src/lib/schema";
+import { joiResolver } from "@hookform/resolvers/joi";
+import { carValidator } from "../../../src/lib/carValidator";
+import type { ICar } from "../../../src/models/ICar";
 
 export default function CreateCarPage() {
 
@@ -10,11 +11,11 @@ export default function CreateCarPage() {
         register,
         handleSubmit,
         formState: { errors }
-    } = useForm<CarFormData>({
-        resolver: zodResolver(carSchema)
+    } = useForm<ICar>({
+        resolver: joiResolver(carValidator)
     });
 
-    const onSubmit = async (data: CarFormData) => {
+    const onSubmit = async (data: ICar) => {
 
         const response = await fetch("/api/cars", {
             method: "POST",
@@ -34,6 +35,7 @@ export default function CreateCarPage() {
 
             <div>
                 <input
+                    type="text"
                     {...register("brand")}
                     placeholder="Brand"
                 />

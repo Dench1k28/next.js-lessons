@@ -1,5 +1,4 @@
 import type { ICar } from "../models/ICar";
-import type { CarFormData } from "../lib/schema";
 
 const baseUrl = "http://bigbird.space/carsAPI/v1";
 
@@ -11,7 +10,7 @@ export const carService = {
         return await response.json();
     },
 
-    createCar: async (car: CarFormData): Promise<ICar> => {
+    createCar: async (car: ICar): Promise<ICar> => {
         const response = await fetch(`${baseUrl}/cars`, {
             method: "POST",
             headers: {
